@@ -35,7 +35,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Image.asset(
               'assets/images/canada.png',
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (_, _, _) => Container(
                 color: AppColors.darkPrimary,
               ),
             ),
@@ -227,7 +227,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return Image.asset(
             _photos[index],
             fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Container(
+            errorBuilder: (_, _, _) => Container(
               color: AppColors.lightGrey,
               child: const Icon(Icons.image_not_supported_outlined),
             ),

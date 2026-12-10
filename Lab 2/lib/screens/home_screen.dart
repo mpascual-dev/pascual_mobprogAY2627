@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
@@ -16,28 +17,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<String> _titles = [
     'Reconnect',
-    'Friends',
-    'Create',
     'Notifications',
     'Profile',
   ];
 
   late final List<Widget> _pages = [
     const NewsFeedScreen(),
-    const _PlaceholderPage(
-      icon: Icons.people_outline,
-      label: 'Your friends will appear here.',
-    ),
-    const _PlaceholderPage(
-      icon: Icons.add_circle_outline,
-      label: 'Create a new post.',
-    ),
     const NotificationScreen(),
     const ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {
-    setState(() => _selectedIndex = index);
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 
   @override
@@ -75,10 +68,31 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
+
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Text(
+              'Pascual App',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w300,
+                color: AppColors.grey,
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: IndexedStack(
+              index: _selectedIndex,
+              children: _pages,
+            ),
+          ),
+        ],
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.white,
@@ -87,16 +101,6 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.home_outlined),
             activeIcon: Icon(Icons.home),
             label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people_outline),
-            activeIcon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_circle_outline),
-            activeIcon: Icon(Icons.add_circle),
-            label: 'Create',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications_none),
@@ -113,36 +117,6 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedItemColor: AppColors.facebookBlue,
         unselectedItemColor: AppColors.grey,
         onTap: _onItemTapped,
-      ),
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({
-    required this.icon,
-    required this.label,
-  });
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 56, color: AppColors.facebookBlue),
-          const SizedBox(height: 12),
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.grey,
-              fontSize: 16,
-            ),
-          ),
-        ],
       ),
     );
   }

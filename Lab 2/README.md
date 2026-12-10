@@ -29,28 +29,59 @@ For the notifications, I created a `NotificationItem` model and stored 20 notifi
 I completed the enhancements by adding 10 posts and 20 notifications, assigning a date to every post, and making post images optional. I connected the Notifications screen to the bottom navigation, added Friends, Create, and Profile destinations, and made the AppBar title change according to the selected tab. I also changed the app name to Connectly and placed the color values in `AppColors` inside `constants.dart`.
 
 One challenge was displaying many posts and notifications without causing a screen overflow. I addressed this by using `ListView.builder` for the newsfeed and `ListView.separated` for notifications instead of placing all the rows in a regular `Column`. Another challenge was a Material localization runtime error caused by mixing widgets imported from different Material libraries. I addressed this by using `package:material_ui/material_ui.dart` consistently throughout the app, avoiding a mix of the legacy Flutter Material library and the replacement Material package. This gives the app a consistent widget tree and provides the localization data required by the AppBar and BottomNavigationBar.
+## Laboratory Activity 3A – Discussion
+
+In this laboratory activity, I was able to apply the concepts and techniques discussed in class by developing and implementing the required features of the application. Through this activity, I gained a better understanding of how the different components of the application work together.
+
+I also encountered some challenges during the development process, particularly in organizing the code, configuring the necessary components, and resolving errors. I addressed these issues by reviewing my code, checking the project structure, and testing the application.
+
+Overall, this activity helped me improve my programming skills, understand the development process better, and gain more experience in building applications using Flutter.
 
 ## Project structure
 
 ```text
-pascual_mobprog/
+Lab 2/
+│
+├── android/
+├── ios/
+├── linux/
+├── macos/
+├── web/
+├── windows/
+│
 ├── assets/
-│   ├── icons/
-│   └── images/
+│   ├── images/
+│   │   ├── profile_mherylle.png
+│   │   ├── profile_iris.png
+│   │   ├── profile_image.jpeg
+│   │   ├── post_image.png
+│   │   └── weekend_img.png
+│   │
+│   └── icons/
+│
 ├── lib/
 │   ├── screens/
 │   │   ├── home_screen.dart
 │   │   ├── newsfeed_screen.dart
-│   │   └── notification_screen.dart
+│   │   ├── notification_screen.dart
+│   │   └── profile_screen.dart
+│   │
 │   ├── widgets/
+│   │   ├── custom_buttom.dart
+│   │   ├── custom_info.dart
 │   │   ├── custom_text.dart
-│   │   ├── newsfeed_card.dart
-│   │   └── notification.dart
+│   │   └── post_card.dart
+│   │
 │   ├── constants.dart
 │   └── main.dart
+│
 ├── test/
 │   └── widget_test.dart
+│
 ├── pubspec.yaml
+├── pubspec.lock
+├── analysis_options.yaml
+├── .gitignore
 └── README.md
 ```
 
