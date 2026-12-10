@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -32,10 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
       label: 'Create a new post.',
     ),
     const NotificationScreen(),
-    const _PlaceholderPage(
-      icon: Icons.person_outline,
-      label: 'Your profile',
-    ),
+    const ProfileScreen(),
   ];
 
   void _onItemTapped(int index) {

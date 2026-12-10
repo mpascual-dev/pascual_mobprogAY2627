@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pascual_mobprog/main.dart';
-
 void main() {
   testWidgets('Connectly opens and notifications tab is available',
       (WidgetTester tester) async {
